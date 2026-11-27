@@ -95,13 +95,6 @@ Requests without a token or with an incorrect token return `401 Unauthorized`.
 | `POST` | `/query` | Execute a query and return rows |
 | `POST` | `/execute` | Execute a SQL statement that modifies data |
 
-Interactive API docs are available at:
-
-- Swagger UI: `http://127.0.0.1:8000/docs`
-- ReDoc: `http://127.0.0.1:8000/redoc`
-
-The documentation pages also require authentication when protected by the API's global or route-level authentication configuration.
-
 ## Examples
 
 Examples below use `curl`. Replace the token and server address with your own values.
@@ -266,7 +259,3 @@ Check that the client's Bearer token exactly matches `SERVER_TOKEN` in the serve
 ### SQL errors
 
 Access SQL differs from SQL used by some other database engines. Verify table/column names, data types, and Access SQL syntax.
-
-## License
-
-Choose and add a license file (for example, MIT) if you intend to make this repository open source.
