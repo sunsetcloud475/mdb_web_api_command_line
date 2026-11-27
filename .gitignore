@@ -111,9 +111,11 @@ temp/
 *.tmp
 *.bak
 
-
 # =========================
-# JetBrains
+# IDEs / Editors
 # =========================
-
-.idea
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
