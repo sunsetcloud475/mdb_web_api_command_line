@@ -1,7 +1,25 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Depends
 from pydantic import BaseModel
-import pyodbc
+import pyodbc, secrets
 
+
+# Authentication configuration
+SERVER_TOKEN = "dont_keep_this_as_it_is_please"
+
+
+def authenticate(authorization: str = Header(default=None)):
+    if not authorization:
+        raise HTTPException(status_code=401, detail="Missing token")
+
+    scheme, _, client_token = authorization.partition(" ")
+
+    if scheme.lower() != "bearer" or not client_token:
+        raise HTTPException(status_code=401, detail="Invalid auth format")
+
+    if not secrets.compare_digest(client_token, SERVER_TOKEN):
+        raise HTTPException(status_code=401, detail="Invalid token")
+
+    return True
 app = FastAPI()
 
 # Your database here
@@ -22,7 +40,8 @@ class Command(BaseModel):
     params: list = []
 
 
-@app.get("/health")
+# Just to make you sure that connection is ok
+@app.get("/health", dependencies=[Depends(authenticate)])
 def health():
     try:
         conn = get_connection()
@@ -32,7 +51,7 @@ def health():
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@app.get("/tables")
+@app.get("/tables", dependencies=[Depends(authenticate)])
 def tables():
     conn = get_connection()
     cursor = conn.cursor()
@@ -46,7 +65,7 @@ def tables():
     return {"tables": result}
 
 
-@app.post("/query")
+@app.post("/query", dependencies=[Depends(authenticate)])
 def query(command: Command):
     conn = get_connection()
     cursor = conn.cursor()
@@ -70,8 +89,7 @@ def query(command: Command):
     finally:
         conn.close()
 
-
-@app.post("/execute")
+@app.post("/execute", dependencies=[Depends(authenticate)])
 def execute(command: Command):
     conn = get_connection()
     cursor = conn.cursor()
