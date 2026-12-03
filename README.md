@@ -33,7 +33,7 @@ Use it to query, insert, update, or delete records in an Access database remotel
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/mdb-api.git
+git clone https://github.com/sunsetcloud475/mdb_web_api_command_line.git
 cd mdb-api
 ```
 
